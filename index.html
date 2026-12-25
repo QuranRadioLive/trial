@@ -15,15 +15,15 @@
 <meta property="og:site_name" content="مذياع القرآن">
 <meta property="og:title" content="مذياع القرآن | إذاعات القرآن الكريم بث مباشر، بدون إعلانات">
 <meta property="og:description" content="استمع إلى إذاعات القرآن الكريم بثًا مباشرًا: إذاعة القرآن الكريم من القاهرة وإذاعة السعودية، وتلاوات بأصوات كبار القراء. مجاني، بدون إعلانات، يعمل على الأندرويد والآيفون.">
-<meta property="og:url" content="https://quranradiolive.github.io/">
-<meta property="og:image" content="https://quranradiolive.github.io/og-image.png">
+<meta property="og:url" content="https://quranradiolive.github.io/trial/">
+<meta property="og:image" content="https://quranradiolive.github.io/trial/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="شعار إذاعات القرآن الكريم">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="مذياع القرآن | إذاعات القرآن الكريم بث مباشر، بدون إعلانات">
 <meta name="twitter:description" content="استمع إلى إذاعات القرآن الكريم بثًا مباشرًا: إذاعة القرآن الكريم من القاهرة وإذاعة السعودية، وتلاوات بأصوات كبار القراء. مجاني، بدون إعلانات، يعمل على الأندرويد والآيفون.">
-<meta name="twitter:image" content="https://quranradiolive.github.io/og-image.png">
+<meta name="twitter:image" content="https://quranradiolive.github.io/trial/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"مذياع القرآن","alternateName":"إذاعات القرآن الكريم Quran Radio Live","url":"https://quranradiolive.github.io/","inLanguage":"ar","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"إذاعات القرآن الكريم بث مباشر: إذاعة القاهرة وإذاعة السعودية وتلاوات كبار القراء. مجاني، بدون إعلانات، يعمل على الأندرويد والآيفون."}</script>
 <link rel="manifest" href="/trial/manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -440,7 +440,7 @@ body.mqo{overflow:hidden}
 </div>
 
 <div id="list"></div>
-<section id="adh"><h2>أذكار اليوم</h2><div class="tx" id="atx"></div><div class="sr" id="asr"></div>
+<section id="adh"><h2>أذكار اليوم</h2><div class="tx" id="atx"></div>
 <button id="anx">ذكر آخر</button>
 <div class="apk" id="apk" style="display:none">
 <p class="al">تنبيه الأذكار على مدار اليوم</p>
@@ -913,7 +913,7 @@ if(!p&&ls.get('qr-auto')==='1'){const l=byId(ls.get('qr-last'));if(l){play(l);se
 
 (function(){const E=id=>document.getElementById(id);let n=Math.floor(Date.now()/864e5)%ADHKAR.length;
 const API='https://quran-radio-push.quranradiolive.workers.dev',VK='BDWtfCAhF-ww3iQPKPKrnOFcfPxfs3hNOGgb3Xro56gf_bHnlp_SYUHzOJKRxq6JdoP7xJ9S76cpTO9IEGHKyAc';
-function show(){const d=ADHKAR[n];E('atx').textContent=d.t;E('asr').innerHTML='';if(d.k){const k=document.createElement('span');k.className='ak';k.textContent=d.k;E('asr').append(k);E('asr').append(' · ')}E('asr').append('المصدر: ');const l=document.createElement('a');l.href=d.u;l.target='_blank';l.rel='noopener';l.textContent=d.s;E('asr').append(l)}
+function show(){const d=ADHKAR[n];E('atx').textContent=d.t}
 show();E('anx').onclick=()=>{n=(n+1)%ADHKAR.length;show()};
 const KM='qr-adh-mode',KT='qr-adh-time';
 const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
