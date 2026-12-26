@@ -1,7 +1,14 @@
-/* نبذة القارئ — كروت المشايخ. صفحة التجربة فقط (/trial/).
+/* نبذة القارئ — كروت المشايخ (تعمل على / و/trial/ — مسار الصور يتحدد من مكان الملف نفسه).
    الكروت لا تُحمَّل مع التطبيق: الصورة تُطلب أول مرة يُفتح فيها الكارت فقط. */
 (function(){
-  var P='/trial/cards/';
+  var P=(function(){
+    try{
+      var s=document.currentScript;
+      if(!s){var l=document.querySelectorAll('script[src]');for(var i=l.length-1;i>=0;i--){if(/bio\.js/.test(l[i].src)){s=l[i];break}}}
+      if(!s)return 'cards/';
+      return new URL('cards/',s.src).href;
+    }catch(e){return 'cards/'}
+  })();
   window.BIO={
     'ahmad-ali-alhuthaifi':{f:'hudaifi.webp'},   /* أحمد بن علي الحذيفي */
     'hussain-alsheikh':{f:'hussein.webp'},       /* حسين بن عبد العزيز آل الشيخ */
