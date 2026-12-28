@@ -407,6 +407,28 @@ body.mqo{overflow:hidden}
 #bioM .bioMsg[hidden]{display:none}
 #bioM .bioRetry{padding:8px 16px;border-radius:999px;border:1px solid rgba(224,195,119,.5);background:none;color:#e9d79f;font:600 13px/1 inherit;cursor:pointer}
 body.bioOpen{overflow:hidden}
+
+/* ===== التفسير الميسر (تجربة /trial/) ===== */
+#tfSheet{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;max-height:56%;
+ background:linear-gradient(180deg,#12402f,#0a2519);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;
+ box-shadow:0 -12px 34px rgba(0,0,0,.55);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#tfSheet.on{display:flex}
+#tfSheet .tfh{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding-bottom:6px;border-bottom:1px solid rgba(224,195,119,.18)}
+#tfSheet .tfh b{font-size:15px;color:var(--gold);font-weight:700}
+#tfSheet .tfx{margin-inline-start:auto;background:transparent;border:1px solid rgba(224,195,119,.45);color:var(--gold);
+ border-radius:10px;width:34px;height:32px;font:inherit;font-size:14px;line-height:1;cursor:pointer}
+#tfSheet .tfb{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 2px 4px}
+#tfSheet .tfb p{margin:0;font-size:16.5px;line-height:2;color:#eef6f0}
+#tfSheet .tfl{font-size:13px;color:#9dbfae;padding:6px 0}
+#tfSheet .tfs{flex:0 0 auto;font-size:10.5px;color:#7fa392;padding-top:6px;border-top:1px solid rgba(224,195,119,.14)}
+#tfSheet .tfs a{color:#a9c9b8}
+#tfSheet .tfc{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 6px}
+#tfSheet .tfb2{font:inherit;font-size:14px;border:1px solid rgba(224,195,119,.45);background:rgba(224,195,119,.1);color:#f2f7f3;
+ border-radius:10px;padding:7px 11px;min-width:44px;cursor:pointer}
+#tfHl{position:absolute;inset:0;pointer-events:none;z-index:3}
+#tfHl i{position:absolute;background:rgba(224,195,119,.17);border:1.5px solid rgba(224,195,119,.8);border-radius:6px;box-sizing:border-box}
+#mqTxt .ayt{cursor:pointer;border-radius:6px;transition:background .15s}
+#mqTxt .ayt.on{background:rgba(224,195,119,.16)}
 </style>
 </head>
 <body>
@@ -1231,7 +1253,7 @@ async function renderText(p){try{const box=$('mqTxt');if(!box)return;box.hidden=
  for(let i=0;i<gs.length;i++){const x=gs[i];
   if(x.from===1){h+='<div class="sb">سورة '+SURAHS[x.s-1]+'</div>';if(x.s!==1&&x.s!==9)h+='<p class="bs">'+BS+'</p>'}
   else h+='<p class="cn">سورة '+SURAHS[x.s-1]+' — تابع</p>';
-  let tx2='';for(let k=0;k<x.ay.length;k++){const an=x.ay[k];const t=ayahText(x.s,an)||'';tx2+=(tx2?' ':'')+t+' <span class="an">﴿'+arD(an)+'﴾</span>'}
+  let tx2='';for(let k=0;k<x.ay.length;k++){const an=x.ay[k];const t=ayahText(x.s,an)||'';tx2+=(tx2?' ':'')+'<span class="ayt" data-s="'+x.s+'" data-a="'+an+'">'+t+' <span class="an">﴿'+arD(an)+'﴾</span></span>'}
   h+='<p class="qtx">'+tx2+'</p>'}
  h+='<div class="pn">صفحة '+arD(p)+' من ٦٠٤</div></div>';
  box.innerHTML=h;box.scrollTop=0}catch(e){}}
@@ -1403,4 +1425,5 @@ paintMq();
 
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/trial/sw.js',{scope:'/trial/'}).catch(()=>{});
 </script>
+<script src="/trial/tafsir.js"></script>
 </body></html>
