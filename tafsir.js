@@ -6,8 +6,9 @@
   'use strict';
   var DIR = '/trial/';
   var AR = '٠١٢٣٤٥٦٧٨٩';
+  var BS = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
   var SURAHS = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
-  var TX = null, CO = null, PG = null, pTx = null, pCo = null, pPg = null, cur = null;
+  var TX = null, CO = null, PG = null, pTx = null, pCo = null, pPg = null, cur = null, qCache = {};
 
   function $(id) { return document.getElementById(id); }
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
@@ -16,23 +17,55 @@
   function texts() { if (TX) return Promise.resolve(TX); if (!pTx) pTx = jget(DIR + 'tafsir-muyassar.json').then(function (d) { TX = d; return d; }, function (e) { pTx = null; throw e; }); return pTx; }
   function coords() { if (CO) return Promise.resolve(CO); if (!pCo) pCo = jget(DIR + 'tafsir-coords.json').then(function (d) { CO = d; return d; }, function (e) { pCo = null; throw e; }); return pCo; }
   function pages() { if (PG) return Promise.resolve(PG); if (!pPg) pPg = jget('/quran/pages.json').then(function (d) { PG = d.p; return PG; }, function (e) { pPg = null; throw e; }); return pPg; }
+  function surahText(s) {
+    if (qCache[s]) return Promise.resolve(qCache[s]);
+    var f = String(s);
+    while (f.length < 3) f = '0' + f;
+    return jget('/quran/' + f + '.json').then(function (d) { qCache[s] = d; return d; }, function () { return null; });
+  }
 
   function build() {
     if ($('tfSheet')) return;
     var mq = $('mq'); if (!mq) return;
     var s = document.createElement('div');
     s.id = 'tfSheet'; s.className = 'tf'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'التفسير الميسر');
-    s.innerHTML = '<div class="tfh"><b id="tfT"></b><button id="tfX" class="tfx" type="button" aria-label="إغلاق التفسير">✕</button></div>'
-      + '<div class="tfb" id="tfB"></div>'
-      + '<div class="tfs">التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف · عبر مشروع تنزيل <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></div>';
+    s.innerHTML = '<div class="tfg" id="tfG"><span></span></div>'
+      + '<div class="tfh"><div class="tft"><b id="tfT"></b><i class="tfl2"></i></div>'
+      + '<button id="tfX" class="tfx" type="button" aria-label="إغلاق التفسير">✕</button></div>'
+      + '<div class="tfa" id="tfA" hidden><p id="tfAy"></p></div>'
+      + '<div class="tfb" id="tfB"></div>';
     mq.appendChild(s);
     $('tfX').addEventListener('click', function (e) { e.stopPropagation(); close(); });
     var hl = document.createElement('div'); hl.id = 'tfHl'; hl.setAttribute('aria-hidden', 'true');
     var box = $('mqBox'); if (box) box.appendChild(hl);
+    dragClose(s, $('tfG'));
+    dragClose(s, $('tfT').parentNode);
+  }
+
+  /* سحب الشيت لتحت للإغلاق */
+  function dragClose(sh, handle) {
+    if (!handle) return;
+    var y0 = 0, dy = 0, on = false;
+    handle.addEventListener('touchstart', function (e) {
+      if (!sh.classList.contains('on')) return;
+      y0 = e.touches[0].clientY; dy = 0; on = true; sh.classList.add('drag');
+    }, { passive: true });
+    handle.addEventListener('touchmove', function (e) {
+      if (!on) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      sh.style.transform = 'translateY(' + dy + 'px)';
+      sh.style.opacity = String(Math.max(0.35, 1 - dy / 320));
+    }, { passive: true });
+    handle.addEventListener('touchend', function () {
+      if (!on) return;
+      on = false; sh.classList.remove('drag');
+      sh.style.transform = ''; sh.style.opacity = '';
+      if (dy > 90) close();
+    }, { passive: true });
   }
 
   function close() {
-    var s = $('tfSheet'); if (s) s.classList.remove('on');
+    var s = $('tfSheet'); if (s) { s.classList.remove('on'); s.style.transform = ''; s.style.opacity = ''; }
     hl(null);
     var on = document.querySelectorAll('#mqTxt .ayt.on');
     for (var i = 0; i < on.length; i++) on[i].classList.remove('on');
@@ -51,14 +84,29 @@
     }
   }
 
+  function setAyah(s, a) {
+    var box = $('tfA'), p = $('tfAy');
+    if (!box || !p) return;
+    box.hidden = true; p.textContent = '';
+    surahText(s).then(function (d) {
+      if (!d || !cur || cur[0] !== s || cur[1] !== a) return;
+      var t = d[a - 1] || '';
+      if (a === 1 && s !== 1 && t.indexOf(BS) === 0) t = t.slice(BS.length).trim();
+      if (!t) return;
+      p.textContent = t;
+      box.hidden = false;
+    }, function () {});
+  }
+
   function open(s, a, rects) {
     build();
     var sh = $('tfSheet'); if (!sh) return;
     cur = [s, a];
     sh.classList.add('on');
-    $('tfT').textContent = 'سورة ' + (SURAHS[s - 1] || '') + ' · الآية ' + ar(a);
+    $('tfT').textContent = 'سورة ' + (SURAHS[s - 1] || '') + ' — الآية ' + ar(a);
     $('tfB').innerHTML = '<div class="tfl">جارٍ تحميل التفسير…</div>';
     if (rects) hl(rects);
+    setAyah(s, a);
     texts().then(function (T) {
       if (!cur || cur[0] !== s || cur[1] !== a) return;
       var t = (T[s - 1] || [])[a - 1];
@@ -88,6 +136,7 @@
     var sh = $('tfSheet'); if (!sh) return;
     sh.classList.add('on');
     $('tfT').textContent = 'صفحة ' + ar(p) + ' — اختر آية';
+    $('tfA').hidden = true;
     $('tfB').innerHTML = '<div class="tfl">جارٍ التحميل…</div>';
     Promise.all([pages(), texts()]).then(function (r) {
       var pp = r[0], T = r[1];

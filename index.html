@@ -409,22 +409,34 @@ body.mqo{overflow:hidden}
 body.bioOpen{overflow:hidden}
 
 /* ===== التفسير الميسر (تجربة /trial/) ===== */
-#tfSheet{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;max-height:56%;
- background:linear-gradient(180deg,#12402f,#0a2519);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;
- box-shadow:0 -12px 34px rgba(0,0,0,.55);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-#tfSheet.on{display:flex}
-#tfSheet .tfh{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding-bottom:6px;border-bottom:1px solid rgba(224,195,119,.18)}
-#tfSheet .tfh b{font-size:15px;color:var(--gold);font-weight:700}
-#tfSheet .tfx{margin-inline-start:auto;background:transparent;border:1px solid rgba(224,195,119,.45);color:var(--gold);
- border-radius:10px;width:34px;height:32px;font:inherit;font-size:14px;line-height:1;cursor:pointer}
-#tfSheet .tfb{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 2px 4px}
-#tfSheet .tfb p{margin:0;font-size:16.5px;line-height:2;color:#eef6f0}
-#tfSheet .tfl{font-size:13px;color:#9dbfae;padding:6px 0}
-#tfSheet .tfs{flex:0 0 auto;font-size:10.5px;color:#7fa392;padding-top:6px;border-top:1px solid rgba(224,195,119,.14)}
-#tfSheet .tfs a{color:#a9c9b8}
-#tfSheet .tfc{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 6px}
-#tfSheet .tfb2{font:inherit;font-size:14px;border:1px solid rgba(224,195,119,.45);background:rgba(224,195,119,.1);color:#f2f7f3;
- border-radius:10px;padding:7px 11px;min-width:44px;cursor:pointer}
+@font-face{font-family:"QSh2";src:url("fonts/scheherazade-ar.woff2") format("woff2");font-display:swap}
+#tfSheet{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;max-height:66%;
+ background:linear-gradient(180deg,#164a3a 0%,#0a2519 100%);
+ border-radius:22px 22px 0 0;border-top:1px solid rgba(224,195,119,.55);
+ box-shadow:0 -18px 44px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+ padding:4px 16px calc(12px + env(safe-area-inset-bottom));
+ transform:translateY(104%);opacity:0;pointer-events:none;
+ transition:transform .34s cubic-bezier(.22,.9,.25,1),opacity .26s ease}
+#tfSheet.on{transform:translateY(0);opacity:1;pointer-events:auto}
+#tfSheet.drag{transition:none}
+#mq.day #tfSheet{background:linear-gradient(180deg,#1e6049 0%,#123c2e 100%)}
+.tfg{flex:0 0 auto;padding:7px 0 9px;display:flex;justify-content:center;cursor:grab;touch-action:none}
+.tfg span{width:44px;height:4px;border-radius:99px;background:rgba(224,195,119,.45)}
+.tfh{flex:0 0 auto;display:flex;align-items:center;gap:10px;touch-action:none}
+.tfh .tft{flex:1 1 auto;min-width:0}
+.tfh b{display:block;font-size:16px;font-weight:700;color:var(--gold);line-height:1.45}
+.tfl2{display:block;height:1px;margin-top:8px;background:linear-gradient(90deg,rgba(224,195,119,0),rgba(224,195,119,.75) 18%,rgba(224,195,119,.75) 82%,rgba(224,195,119,0))}
+.tfx{flex:0 0 auto;width:36px;height:36px;border-radius:12px;border:1px solid rgba(224,195,119,.5);
+ background:rgba(224,195,119,.08);color:var(--gold);font:inherit;font-size:15px;line-height:1;cursor:pointer}
+.tfa{flex:0 0 auto;margin:12px 0 2px;padding:10px 12px;border:1px solid rgba(224,195,119,.38);border-radius:14px;
+ background:rgba(224,195,119,.06);text-align:center}
+.tfa p{margin:0;font-family:"QSh2","NotoAr",serif;font-size:19px;line-height:2.05;color:#fff}
+.tfb{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 2px 6px}
+.tfb p{margin:0;font-size:16.5px;line-height:1.95;color:#eef6f0}
+.tfl{font-size:13px;color:#9dbfae;padding:6px 0}
+.tfc{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px}
+.tfb2{font:inherit;font-size:14px;border:1px solid rgba(224,195,119,.45);background:rgba(224,195,119,.1);color:#f2f7f3;
+ border-radius:12px;padding:8px 12px;min-width:46px;cursor:pointer}
 #tfHl{position:absolute;inset:0;pointer-events:none;z-index:3}
 #tfHl i{position:absolute;background:rgba(224,195,119,.17);border:1.5px solid rgba(224,195,119,.8);border-radius:6px;box-sizing:border-box}
 #mqTxt .ayt{cursor:pointer;border-radius:6px;transition:background .15s}
@@ -511,6 +523,11 @@ body.bioOpen{overflow:hidden}
 <p style="margin:8px 0 2px"><b>على الآيفون (متصفح Safari):</b></p>
 <ol><li>افتح الموقع في Safari.</li><li>اضغط زر المشاركة (المربع وفيه سهم).</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol>
 <p class="hint">بعد التثبيت هتلاقي التطبيق على شاشة موبايلك باسم «مذياع القرآن».</p>
+</details>
+
+<details class="howto">
+<summary>عن التطبيق</summary>
+<p class="hint">«مذياع القرآن» تطبيق مجاني بدون إعلانات. نص المصحف من مشروع تنزيل (tanzil.net) برخصة المشاع الإبداعي، وصفحات مصحف المدينة من مجمع الملك فهد لطباعة المصحف الشريف. والتفسير الميسر لمجمع الملك فهد لطباعة المصحف الشريف، عبر مشروع تنزيل (tanzil.net)، ويُستخدم هنا للغرض غير التجاري.</p>
 </details>
 
 </main>
